@@ -42,6 +42,7 @@
               {{ mosquitto_container_network }}
           register: mosquitto_network_deletion_result
           changed_when: mosquitto_container_network in mosquitto_network_deletion_result.stdout
+          failed_when: mosquitto_network_deletion_result.rc != 0 and 'not found' not in mosquitto_network_deletion_result.stderr
 
     - name: Ensure Mosquitto path does not exist
       ansible.builtin.file:
