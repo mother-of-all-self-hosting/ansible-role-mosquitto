@@ -113,5 +113,7 @@
         or mosquitto_password_file_result.changed | default(false)
         or mosquitto_container_image_pull_result_ansible_module.changed | default(false)
         or mosquitto_container_image_pull_result_command.changed | default(false)
+        or mosquitto_network_creation_result_ansible_module.changed | default(false)
+        or mosquitto_network_creation_result_command.changed | default(false)
         or mosquitto_systemd_service_result.changed | default(false)
       }}
