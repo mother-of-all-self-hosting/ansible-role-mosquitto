@@ -43,7 +43,7 @@ pip3 install -r ./molecule/requirements.txt
 
 ## Scenarios
 
-Currently there is one testing scenario available.
+Currently these testing scenarios are available:
 
 ### `default`
 
@@ -55,6 +55,10 @@ Tests a standard Mosquitto installation, and then talks MQTT to it over its publ
 - the version the broker reports about itself over `$SYS/broker/version` has to be the one `mosquitto_version` asks for
 - the account is provisioned through the role's own `mosquitto_passwd` tasks and has to land on disk as a hash rather than as the password it was given
 - a message is published and read back through a persistent session, which exercises the broker's routing and its session store
+
+### `default-stale-container`
+
+Tests that Mosquitto is still considered to need a restart when its configuration changed, but the service was not restarted afterwards (e.g. because a previous run failed midway).
 
 ## Running
 
