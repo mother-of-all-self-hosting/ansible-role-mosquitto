@@ -26,6 +26,13 @@
     - { "name": "mosquitto_gid", when: true }
     - { "name": "mosquitto_hostname", when: "{{ mosquitto_container_labels_traefik_tcp_enabled }}" }
 
+- name: Fail if Mosquitto architecture is not supported
+  ansible.builtin.fail:
+    msg: >-
+      Your configuration specifies a CPU architecture (`{{ mosquitto_architecture }}`) which is not currently supported.
+      This Mosquitto role also does not support self-building yet, so it's not possible to make use of it.
+  when: "mosquitto_architecture not in ['amd64', 'arm32', 'arm64', 'i386', 'ppc64le', 's390x']"
+
 - name: Run if Traefik is enabled
   when: mosquitto_container_labels_traefik_tcp_enabled | bool
   block:
