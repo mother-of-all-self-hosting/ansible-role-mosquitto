@@ -59,6 +59,7 @@
       loop:
         - "{{ mosquitto_base_path }}/env"
         - "{{ mosquitto_base_path }}/labels"
+        - "{{ mosquitto_config_path }}/mosquitto.conf"
         - "{{ devture_systemd_docker_base_systemd_path }}/{{ mosquitto_identifier }}.service"
 
 - name: Determine whether Mosquitto container is stale
